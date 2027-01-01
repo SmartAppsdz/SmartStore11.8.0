@@ -100,6 +100,8 @@ fun SalesScreen(
     var splitCardText by rememberSaveable { mutableStateOf("") }
     var splitTransferText by rememberSaveable { mutableStateOf("") }
     var printLines by remember { mutableStateOf<List<InvoiceLine>?>(null) }
+    var customerId by remember { mutableStateOf<Long?>(null) }
+    var paidText by rememberSaveable { mutableStateOf("") }
 
     fun holdCurrentCart() {
         if (cart.isEmpty()) return
@@ -125,10 +127,8 @@ fun SalesScreen(
         note = held.note
     }
     var printCustomer by remember { mutableStateOf("") }
-    var customerId by remember { mutableStateOf<Long?>(null) }
     var customerExpanded by remember { mutableStateOf(false) }
     var showNewCustomer by remember { mutableStateOf(false) }
-    var paidText by rememberSaveable { mutableStateOf("") }
     var wantInvoice by remember { mutableStateOf(false) }
     var printWithInvoice by remember { mutableStateOf(false) }
     var btPrintLines by remember { mutableStateOf<List<Sale>?>(null) }
